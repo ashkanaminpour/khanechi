@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e21b35">
+  <meta name="description" content="خانه‌چی؛ راهنمای انتخاب و مقایسه لوازم خانگی و آشپزخانه. محصولات را بررسی کنید و از فروشنده خرید کنید.">
+  <title>خانه‌چی | راهنمای خرید لوازم خانگی</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="خانه‌چی">
+      <span class="brand-mark">خ</span><span>خانه‌چی</span>
+    </a>
+    <a class="top-link" href="#how">راهنمای خرید</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">انتخاب آگاهانه، خرید مطمئن‌تر</span>
+        <h1>قبل از خرید،<br><em>هوشمندانه انتخاب کن.</em></h1>
+        <p>مشخصات و نکات مهم لوازم خانگی را بررسی کن و بعد از فروشنده موردنظرت خرید کن.</p>
+        <a class="primary-btn" href="#products">دیدن محصولات</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb"></div><div class="appliance">✦</div>
+        <span class="art-label">راهنمای خرید خانه</span>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="ویژگی‌ها">
+      <div><b>مقایسه آسان</b><span>نکات مهم پیش از خرید</span></div>
+      <div><b>بدون انبارداری</b><span>خرید از فروشنده</span></div>
+      <div><b>شفافیت</b><span>لینک و اطلاعات فروشنده</span></div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-heading">
+        <div><span class="eyebrow">منتخب خانه‌چی</span><h2>محصولات پیشنهادی</h2></div>
+        <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="جست‌وجوی محصول..." aria-label="جست‌وجوی محصول"></label>
+      </div>
+      <div class="chips" id="categories">
+        <button class="chip active" data-category="همه">همه</button>
+        <button class="chip" data-category="خردکن">خردکن</button>
+        <button class="chip" data-category="غذاساز">غذاساز</button>
+        <button class="chip" data-category="چای‌ساز">چای‌ساز</button>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <p class="loading">در حال بارگذاری محصولات…</p>
+      </div>
+      <p class="disclosure">شفافیت: بعضی لینک‌ها ممکن است لینک همکاری در فروش باشند. در صورت خرید از این لینک‌ها، احتمال دارد خانه‌چی از فروشنده کمیسیون دریافت کند؛ این موضوع قیمت خرید شما را افزایش نمی‌دهد.</p>
+    </section>
+
+    <section class="how" id="how">
+      <div><span class="eyebrow">ساده و شفاف</span><h2>چطور خرید کنی؟</h2></div>
+      <ol>
+        <li><b>محصول را بررسی کن</b><span>مشخصات و نکات انتخاب را بخوان.</span></li>
+        <li><b>قیمت و موجودی را تأیید کن</b><span>اطلاعات نهایی را در سایت فروشنده ببین.</span></li>
+        <li><b>از فروشنده خرید کن</b><span>پرداخت و ارسال در سایت فروشنده انجام می‌شود.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="./"><span class="brand-mark">خ</span><span>خانه‌چی</span></a>
+    <p>راهنمای انتخاب لوازم خانگی و آشپزخانه</p>
+    <small>© <span id="year"></span> خانه‌چی</small>
+  </footer>
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
