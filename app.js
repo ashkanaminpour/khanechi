@@ -1,3 +1,4 @@
+
 const grid = document.getElementById("product-grid");
 const search = document.getElementById("search");
 
@@ -9,37 +10,92 @@ const products = Array.isArray(window.PRODUCTS)
 
 const WHATSAPP_NUMBER = "989188814225";
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+function safeImageUrl(value) {
+  try {
+    const url = new URL(String(value || ""), window.location.href);
+    return ["http:", "https:"].includes(url.protocol)
+      ? url.href
+      : "";
+  } catch {
+    return "";
+  }
+}
 
 function render() {
-  const q = search.value.trim().toLocaleLowerCase("fa");
+  if (!grid || !search) return;
 
-  const filtered = products.filter(p =>
-    (activeCategory === "همه" ||
-      p.category === activeCategory) &&
-    (
-      String(p.title).toLocaleLowerCase("fa").includes(q) ||
-      String(p.description).toLocaleLowerCase("fa").includes(q)
-    )
-  );
+  const query = search.value.trim().toLocaleLowerCase("fa");
 
-  if (!filtered.length) {
-    grid.innerHTML = '<p class="empty">محصولی پیدا نشد.</p>';
+  const filtered = products.filter(product => {
+    const title = String(product.title || "").toLocaleLowerCase("fa");
+    const description = String(product.description || "").toLocaleLowerCase("fa");
+    const category = String(product.category || "");
+
+    const matchesCategory =
+      activeCategory === "همه" || category === activeCategory;
+
+    const matchesSearch =
+      title.includes(query) ||
+      description.includes(query) ||
+      category.toLocaleLowerCase("fa").includes(query);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty">
+        <span>🔎</span>
+        <h3>محصولی پیدا نشد</h3>
+        <p>عبارت دیگری جست‌وجو کنید یا دسته‌بندی را تغییر دهید.</p>
+      </div>
+    `;
     return;
   }
 
-  grid.innerHTML = filtered.map(p => {
-    const safeTitle = escapeHtml(p.title);
-    const safeCategory = escapeHtml(p.category);
-    const safeDesc = escapeHtml(p.description);
+  grid.innerHTML = filtered.map(product => {
+    const title = escapeHtml(product.title || "محصول بدون نام");
+    const category = escapeHtml(product.category || "لوازم خانگی");
+    const description = escapeHtml(
+      product.description || "برای دریافت اطلاعات بیشتر با ما در ارتباط باشید."
+    );
 
-    const image = p.image
-      ? `<img src="${escapeAttr(p.image)}" alt="${safeTitle}" loading="lazy">`
-      : "⌂";
+    const imageUrl = safeImageUrl(product.image);
+
+    const image = imageUrl
+      ? `
+        <img
+          src="${escapeHtml(imageUrl)}"
+          alt="${title}"
+          loading="lazy"
+          decoding="async"
+        >
+      `
+      : `
+        <div class="product-placeholder">
+          <span>🏠</span>
+          <small>تصویر محصول به‌زودی</small>
+        </div>
+      `;
 
     const message = encodeURIComponent(
-      `سلام، درباره محصول ${p.title} از سایت خانه‌چی سوال دارم. لطفاً راهنمایی کنید.`
+      `سلام، درباره محصول ${product.title || "موردنظر"} از سایت خانه‌چی سوال دارم. لطفاً راهنمایی کنید.`
     );
 
     const whatsappLink =
@@ -47,22 +103,26 @@ function render() {
 
     return `
       <article class="product-card">
-        <div class="product-image">${image}</div>
+        <div class="product-image">
+          ${image}
+        </div>
 
         <div class="product-info">
-          <span class="category">${safeCategory}</span>
+          <span class="category">${category}</span>
 
-          <h3>${safeTitle}</h3>
+          <h3>${title}</h3>
 
-          <p>${safeDesc}</p>
+          <p>${description}</p>
 
           <div class="product-actions">
             <a
               href="${whatsappLink}"
               target="_blank"
-              rel="noopener"
-              class="whatsapp-button">
-              خرید و سفارش در واتساپ
+              rel="noopener noreferrer"
+              class="whatsapp-button"
+              aria-label="سفارش ${title} در واتساپ">
+              <span>خرید و سفارش در واتساپ</span>
+              <span aria-hidden="true">←</span>
             </a>
           </div>
         </div>
@@ -71,34 +131,20 @@ function render() {
   }).join("");
 }
 
-function escapeHtml(v) {
-  return String(v ?? "").replace(/[&<>"']/g, c =>
-    ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[c])
-  );
+if (search) {
+  search.addEventListener("input", render);
 }
 
-function escapeAttr(v) {
-  return escapeHtml(v);
-}
+document.querySelectorAll(".chip").forEach(button => {
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.category || "همه";
 
-search.addEventListener("input", render);
-
-document.querySelectorAll(".chip").forEach(btn =>
-  btn.addEventListener("click", () => {
-    activeCategory = btn.dataset.category;
-
-    document.querySelectorAll(".chip").forEach(b =>
-      b.classList.toggle("active", b === btn)
-    );
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.classList.toggle("active", chip === button);
+    });
 
     render();
-  })
-);
+  });
+});
 
 render();
